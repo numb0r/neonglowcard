@@ -1,0 +1,254 @@
+/* ============================================
+   Basic reset
+   Removes default spacing and makes sizing predictable
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   Page setup
+   Dark background and easy centering of the card
+   ============================================ */
+body {
+  background: #0a0515;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px; /* small breathing room on mobile */
+}
+
+/* ============================================
+   Neon card container
+   This holds all visible content
+   ============================================ */
+.neon-card {
+  background: linear-gradient(145deg, #1a0b2e 0%, #0f0520 100%);
+  border: 2px solid #6b5ce7;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 400px;
+  width: 100%;
+  position: relative; /* needed for absolutely positioned children */
+  transition: all 0.4s ease; /* smooth hover changes */
+  box-shadow: 0 0 20px rgba(107, 92, 231, 0.3); /* soft glow */
+}
+
+/* Brighter glow and slight lift when hovering the card */
+.neon-card:hover {
+  border-color: #8b7aff;
+  box-shadow:
+    0 0 40px rgba(107, 92, 231, 0.6),
+    0 0 80px rgba(107, 92, 231, 0.4),
+    0 0 120px rgba(107, 92, 231, 0.2),
+    inset 0 0 30px rgba(107, 92, 231, 0.15);
+  transform: translateY(-8px);
+}
+
+/* ============================================
+   Animated outer border
+   A pseudo-element draws a glowing border around the card
+   ============================================ */
+.neon-card::before {
+  content: '';
+  position: absolute;
+  inset: -3px; /* makes the border sit just outside the card */
+  border-radius: 20px;
+  padding: 3px; /* thickness of the border effect */
+
+  /* Rainbow gradient that will move over time */
+  background: linear-gradient(
+    45deg,
+    #6b5ce7,
+    #1e3a8a,
+    #3b82f6,
+    #06b6d4,
+    #8b5cf6,
+    #ec4899,
+    #6b5ce7
+  );
+  background-size: 400% 400%; /* bigger than the element so it can animate */
+
+  /* Mask hides the middle so only the border stays visible */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  opacity: 0; /* start hidden */
+  transition: opacity 0.4s ease;
+  animation: gradient-rotate 2s ease infinite;
+}
+
+/* Fade the animated border in on hover */
+.neon-card:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   Gradient animation
+   Moves the rainbow across the border
+   ============================================ */
+@keyframes gradient-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   Corner number
+   Decorative large number inside the card
+   ============================================ */
+.card-number {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 72px;
+  font-weight: 900;
+  color: #2a1a4a;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ============================================
+   Icon box
+   Holds the SVG icon at the top
+   ============================================ */
+.icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(107, 92, 231, 0.2);
+  border: 2px solid #6b5ce7;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Icon glows when the card is hovered */
+.neon-card:hover .icon {
+  background: rgba(107, 92, 231, 0.3);
+  box-shadow: 0 0 20px rgba(107, 92, 231, 0.5);
+}
+
+/* SVG inside the icon box */
+.icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ============================================
+   Heading
+   ============================================ */
+h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+/* ============================================
+   Description text
+   ============================================ */
+.description {
+  color: #b8b3c8;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* ============================================
+   Feature list
+   Uses a custom checkmark before each item
+   ============================================ */
+.features {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.features li {
+  color: #9b95ab;
+  font-size: 14px;
+  padding: 8px 0;
+  padding-left: 28px; /* space for the checkmark */
+  position: relative;
+  line-height: 1.4;
+}
+
+/* Custom checkmark */
+.features li::before {
+  content: '\2713'; /* unicode checkmark */
+  position: absolute;
+  left: 0;
+  color: #6b5ce7;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* ============================================
+   Tool badges
+   Small pills for tech stack
+   ============================================ */
+.tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool {
+  background: rgba(107, 92, 231, 0.15);
+  border: 1px solid rgba(107, 92, 231, 0.3);
+  color: #b8b3c8;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tool:hover {
+  background: rgba(107, 92, 231, 0.25);
+  border-color: #6b5ce7;
+  color: #fff;
+}
+
+/* ============================================
+   Badge icons
+   Each badge gets a different symbol and color
+   ============================================ */
+.tool.photoshop::before {
+  content: '\25C6 '; /* diamond */
+  color: #31a8ff;
+}
+
+.tool.illustrator::before {
+  content: '\25C6 '; /* diamond */
+  color: #ff9a00;
+}
+
+.tool.canva::before {
+  content: '\25CF '; /* circle */
+  color: #00c4cc;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Character encoding for proper text display -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title shown in browser tab -->
+    <title>Neon Glow Card</title>
+
+    <!-- Link to our CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main card container with neon glow effects -->
+    <div class="neon-card">
+
+        <!-- Decorative number in top right corner -->
+        <!-- This is positioned absolutely, so it overlays the card -->
+        <div class="card-number">01</div>
+
+        <!-- Icon container with SVG graphic -->
+        <!-- SVG = Scalable Vector Graphic (stays sharp at any size) -->
+        <div class="icon">
+            <svg viewBox="0 0 24 24">
+                <!-- Rectangle with rounded corners -->
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <!-- Small circle -->
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <!-- Line connecting multiple points -->
+                <polyline points="21 15 16 10 5 21" />
+            </svg>
+        </div>
+
+        <!-- Main heading of the card -->
+        <h2>Neon Glow Card</h2>
+
+        <!-- Description paragraph -->
+        <!-- The class "description" gives it specific styling -->
+        <p class="description">
+            This is a test card with animated neon glow effects.
+            Hover over the card to see the enhanced glow animation.
+        </p>
+
+        <!-- Unordered list (bullet points) -->
+        <!-- Each item gets a custom checkmark via CSS -->
+        <ul class="features">
+            <li>Animated border effect</li>
+            <li>Multiple box shadows</li>
+            <li>Gradient backgrounds</li>
+            <li>Smooth transitions</li>
+        </ul>
+
+    </div>
+
+</body>
+
+</html>
